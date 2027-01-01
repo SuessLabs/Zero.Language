@@ -9,43 +9,47 @@ to a branch, does not increment the version.
 | Merged into | Version update | Example | Published output |
 | --- | --- | --- | --- |
 | `develop` | Increment Build | `0.0.2.10` → `0.0.2.11` | Version commit only |
-| `master` | Increment Revision and reset Build to 0 | `0.0.2.11` → `0.0.3.0` | Version commit, `v0.0.3.0` tag, and GitHub Release |
+| `master` | Increment Revision and Build | `0.0.2.11` → `0.0.3.12` | Version commit, `v0.0.3.12` tag, and GitHub Release |
 
 All product versions live in `source/Version.props`. The version commit updates
-three independent values together:
+two independent values together:
 
 | Projects | Property | Version at centralization |
 | --- | --- | --- |
 | `Zero` and `Zero.Cli` | `CompilerVersion` | `0.2.0.100` |
-| `Zero.Ide` | `IdeVersion` | `0.2.0.15` |
 | `Zero.Dbg` and `Zero.Dbg.WinPe` | `DebuggerVersion` | `0.2.0.3` |
 
-All three follow the branch rules above, using their own current version. For
-example, a merge into `develop` advances the compiler/CLI to `0.2.0.101`, the IDE
-to `0.2.0.16`, and the debugger to `0.2.0.4`. A merge into `master` advances their
-Revision components independently and resets their Build components to zero.
+Both follow the branch rules above, using their own current version. For
+example, a merge into `develop` advances the compiler/CLI to `0.2.0.101` and the
+debugger to `0.2.0.4`. A subsequent merge into `master` advances the compiler
+to `0.2.1.102` and the debugger to `0.2.1.5`.
 Tests and debugger backends inherit their product's version. Local Visual Studio
 builds, `dotnet build`, tests, and publishing do not increment versions.
 
-Master releases have no prerelease suffix. Major and
-Minor remain manual decisions. When a branch has
-an older Revision than an existing release tag with the same Major/Minor, the
-next bump starts from the newer release version. Previous version commits also
-prevent a merge of stale version metadata from moving that branch backward.
-The editor and debugger baselines come from their own metadata in those commits,
+Master releases have no prerelease suffix. Major and Minor remain manual
+decisions. Each product increments its highest known Build across versions.
+Revision follows the highest Revision within the current Major and Minor.
+The workflow checks the current properties, release tags and the branch's last
+version commit. Since develop builds are untagged, master also checks the
+latest develop version commit.
+The debugger baselines come from their own metadata in those commits,
 never from the compiler's tag number. Release history using the former version
 file locations, or predating independent product versions, is supported.
 
 On `master`, the workflow builds and tests the tagged commit, then publishes
 generated release notes and `zero-v{Major}.{Minor}.{Revision}.{Build}-win-x64.zip`.
-The ZIP contains the native `zero.exe` and `samples` folder. A failed build/test
+The ZIP contains the native `zero.exe`, headers, and samples. The release also
+includes the compiler installer and its `SHA256SUMS` file. A failed build/test
 leaves the version commit and tag in place but does not create the Release;
 rerun the failed workflow to retry. Reruns reuse the same PR's version and tag,
 and an existing Release's ZIP is replaced rather than creating another Release.
 Tags and release archive names continue to use the compiler/CLI version. The
-workflow supplies `CompilerVersion`, `IdeVersion`, and `DebuggerVersion`
+workflow supplies `CompilerVersion` and `DebuggerVersion`
 separately so the release build preserves each product's version. Its outputs
-include `version` (compiler/CLI), `ide_version` (editor), and `debugger_version`.
+include `version` (compiler/CLI) and `debugger_version`.
+
+The IDE's versions, tests, installers, and releases are maintained in the
+[Zero.Ide repository](https://github.com/SuessLabs/Zero.Ide).
 
 Competing merge runs use retrying fast-forward pushes; master's tag and version
 commit are pushed atomically. Runs are not grouped with Actions concurrency,

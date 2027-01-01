@@ -40,7 +40,7 @@ roots stay the same. Linux drafts are kept separately under `include/linux`.
 
 `A/W` in this table abbreviates two separate exports, such as `CreateFileA` and
 `CreateFileW`; it is not ZASM syntax. Read the actual header for its complete list.
-See the [header catalog](https://github.com/SuessLabs/ZeroCompiler/blob/master/include/readme.md)
+See the [header catalog](https://github.com/SuessLabs/Zero.Language/blob/master/include/readme.md)
 for usage notes. Microsoft documents each function's parameters and DLL in its
 [Windows API index](https://learn.microsoft.com/en-us/windows/win32/apiindex/windows-api-list).
 
@@ -106,13 +106,13 @@ add one or open any windows.
 
 ## Strings, Structures, and Cleanup
 
-- **ANSI and Unicode:** use actual `A` or `W` function names. `DB` emits UTF-8, whereas `W` APIs require UTF-16. A small UTF-16 string can be written as `text: dw 72, 105, 0` for `Hi`.
-- **Arguments:** push them right to left. Windows stdcall functions remove their own arguments; cdecl functions such as `printf` require caller cleanup.
-- **Structures:** these headers do not define layouts, sizes, constants, callbacks, or type checking. Supply the documented memory layout and use writable storage for output parameters.
-- **Resources:** release handles, memory, sockets, and GDI objects with the matching API. For example, use `closesocket` for a socket, not `CloseHandle`.
-- **Initialization:** Winsock requires `WSAStartup`; COM commonly requires `CoInitializeEx`. Check each API's result and balance successful initialization with cleanup.
-- **Names:** macros such as C common-control helpers and `GetWindowLongPtr` are not automatically exported function names for this x86 target. These headers list actual DLL exports.
-- **Availability:** imports are resolved when the application loads. Test on the Windows versions you intend to support; the catalog is not a promise that every function exists on all versions.
+* **ANSI and Unicode:** use actual `A` or `W` function names. `DB` emits UTF-8, whereas `W` APIs require UTF-16. A small UTF-16 string can be written as `text: dw 72, 105, 0` for `Hi`.
+* **Arguments:** push them right to left. Windows stdcall functions remove their own arguments; cdecl functions such as `printf` require caller cleanup.
+* **Structures:** these headers do not define layouts, sizes, constants, callbacks, or type checking. Supply the documented memory layout and use writable storage for output parameters.
+* **Resources:** release handles, memory, sockets, and GDI objects with the matching API. For example, use `closesocket` for a socket, not `CloseHandle`.
+* **Initialization:** Winsock requires `WSAStartup`; COM commonly requires `CoInitializeEx`. Check each API's result and balance successful initialization with cleanup.
+* **Names:** macros such as C common-control helpers and `GetWindowLongPtr` are not automatically exported function names for this x86 target. These headers list actual DLL exports.
+* **Availability:** imports are resolved when the application loads. Test on the Windows versions you intend to support; the catalog is not a promise that every function exists on all versions.
 
 Prefer `windows/ws2_32.zh` for new socket programs. Avoid mixing it with `windows/wsock32.zh`
 unless you use DLL-qualified import names for overlapping functions, such as
@@ -127,10 +127,10 @@ export tables without calling any of those APIs.
 
 ## Coming Soon
 
-- Named API constants and flag combinations when constant expressions are supported.
-- Structure declarations and field offsets when structured data is supported.
-- Complete examples for file dialogs, GDI drawing, sockets, HTTP, and COM.
-- Manifest/resource support for common-controls version 6 visual styles.
+* Named API constants and flag combinations when constant expressions are supported.
+* Structure declarations and field offsets when structured data is supported.
+* Complete examples for file dialogs, GDI drawing, sockets, HTTP, and COM.
+* Manifest/resource support for common-controls version 6 visual styles.
 
 These headers supply imports today; they do not implement the language features
 listed above. Track those separately in the [ZASM roadmap](zasm/ZASM-Coming-Soon.md).

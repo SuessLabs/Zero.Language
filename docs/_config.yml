@@ -1,12 +1,13 @@
-title: Zero Compiler
-description: The Zero programming language and Zero Assembly
+title: Zero Language Toolchain by Suess Labs
+description: The home of the Zero language family, including Zero Assembly and its native compiler tools
 theme: jekyll-theme-slate
 lang: en-US
 logo: /images/zero-logo.png
-repository: SuessLabs/ZeroCompiler
+repository: SuessLabs/Zero.Language
 show_downloads: false
 url: https://suesslabs.github.io
-baseurl: /ZeroCompiler
+baseurl: /Zero.Language
+ide_docs_url: https://suesslabs.github.io/Zero.Ide/
 
 plugins:
   - jekyll-relative-links
