@@ -5,7 +5,7 @@ title: Linux Headers and Future ELF Support
 
 # Linux Headers and Future ELF Support
 
-[Documentation home](index.md) · [Platform header catalog](https://github.com/SuessLabs/ZeroCompiler/blob/master/include/readme.md) ·
+[Documentation home](index.md) · [Platform header catalog](https://github.com/SuessLabs/Zero.Language/blob/master/include/readme.md) ·
 [Future targets](designs/Future-Formats-and-Targets.md)
 
 Linux headers live under `include/linux`. The compiler now emits
@@ -55,12 +55,12 @@ See the Linux [syscall reference](https://man7.org/linux/man-pages/man2/syscall.
 
 ## Coming Soon
 
-- Dynamic loader selection and libc-aware startup; static syscall-only ELF64 is implemented.
-- Shared-library symbol resolution, relocations, and PLT/GOT handling or an equivalent mechanism.
-- Additional instructions and C ABI stack/variadic-call support; essential AMD64 encodings are implemented.
-- Target-sized data, constants, structures, and errno/runtime helpers.
-- Linux export checks and runnable tests on each supported libc/architecture combination.
-- Syscall constant/helper definitions; x86-64 `SYSCALL` is implemented.
+* Dynamic loader selection and libc-aware startup; static syscall-only ELF64 is implemented.
+* Shared-library symbol resolution, relocations, and PLT/GOT handling or an equivalent mechanism.
+* Additional instructions and C ABI stack/variadic-call support; essential AMD64 encodings are implemented.
+* Target-sized data, constants, structures, and errno/runtime helpers.
+* Linux export checks and runnable tests on each supported libc/architecture combination.
+* Syscall constant/helper definitions; x86-64 `SYSCALL` is implemented.
 
 Current tests validate the draft source's format and include loading only. They
 do not link libc, inspect Linux exports, or call these functions. Separate Linux
@@ -70,5 +70,5 @@ continue to validate only `include/windows`.
 The build ships both platform directories. Windows samples use
 `using "windows/..."`; `linux64-cli-01-hello.zasm` uses direct syscalls and no libc
 header. For fuller notes, see the
-[Linux header README](https://github.com/SuessLabs/ZeroCompiler/blob/master/include/linux/readme.md)
+[Linux header README](https://github.com/SuessLabs/Zero.Language/blob/master/include/linux/readme.md)
 and [ZASM roadmap](zasm/ZASM-Coming-Soon.md).
