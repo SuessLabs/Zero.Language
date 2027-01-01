@@ -17,6 +17,21 @@ $hostPlatform = (Get-ZeroHostRuntime).Split('-')[0]
 if (!$Runtime.StartsWith("$hostPlatform-")) {
   throw 'Publish on the target operating system; Native AOT requires a native toolchain.' }
 
+# Start with an empty artifact directory so previous publishes cannot leak into this run.
+$publishDirectory = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot 'publish'))
+if ((Split-Path $publishDirectory -Parent) -ne [IO.Path]::GetFullPath($PSScriptRoot)) {
+  throw 'The publish directory must be directly inside the repository.' }
+
+if (Test-Path -LiteralPath $publishDirectory) {
+  $publishItem = Get-Item -LiteralPath $publishDirectory -Force
+  if (!$publishItem.PSIsContainer -or ($publishItem.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+    throw 'The publish path must be a regular directory.' }
+
+  Remove-Item -LiteralPath $publishDirectory -Recurse -Force
+}
+
+New-Item -ItemType Directory -Path $publishDirectory -Force | Out-Null
+
 # Use child processes so build.ps1's explicit exit codes cannot terminate this script.
 $powerShell = Join-Path $PSHOME $(if ($IsWindows) { 'pwsh.exe' } else { 'pwsh' })
 & $powerShell -NoProfile -File (Join-Path $PSScriptRoot 'ud.ps1')
@@ -37,8 +52,8 @@ if ($LASTEXITCODE -ne 0) {
 
 $packagingArguments = @{
   Configuration = $Configuration; Runtime = $Runtime; OptimizationPreference = $OptimizationPreference
-  CliPublishDirectory = Join-Path $PSScriptRoot 'publish'
-  Destination = Join-Path $PSScriptRoot 'publish'
+  CliPublishDirectory = $publishDirectory
+  Destination = $publishDirectory
 }
 
 if ($CompilerVersion) {
