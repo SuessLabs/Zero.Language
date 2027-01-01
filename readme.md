@@ -1,8 +1,8 @@
-# Zero - _Programming Language and Compiler Suite_
+# Zero Language and Toolchain - _Programming Language and Compiler_
 
 ![logo](docs/images/zero-logo.png)
 
-The Zero programming language and compiler project (_AKA: Null Compiler_). **Zero** is a simple, fast, and efficient programming language for the x86-64 architecture.
+The Zero programming language and compiler project (_AKA: Null Compiler_). **Zero** is a simple, fast, and efficient programming language for the x86-64 architecture. Started in 2001 and published in 2003, _it's the original Zero Language_.
 
 The compiler generates Windows x86 PE32 console executables (including programs
 that create Windows GUI controls) and static Linux x86-64 ELF64 executables using
