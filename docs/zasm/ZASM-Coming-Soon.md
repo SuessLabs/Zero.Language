@@ -65,7 +65,7 @@ emitted byte is the program entry point.
 * [x] Build-time sample compilation, sample discovery in unit tests, and selected Windows runtime checks.
 
 See the [include guide](ZASM-Include-Files.md),
-[build guide](../building.md), and [sample guide](https://github.com/SuessLabs/ZeroCompiler/blob/master/samples/readme.md).
+[build guide](../building.md), and [sample guide](https://github.com/SuessLabs/Zero.Language/blob/master/samples/readme.md).
 
 ## What's Next
 

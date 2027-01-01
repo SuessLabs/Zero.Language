@@ -82,7 +82,7 @@ Output:
 The addition happens in EAX. `printf` formats the calculated value as decimal
 text; it does not evaluate the expression in the string. If you change the numbers,
 update the descriptive text too. The shipped
-[arithmetic sample](https://github.com/SuessLabs/ZeroCompiler/blob/master/samples/Windows/win-cli-02-integer-math.zasm)
+[arithmetic sample](https://github.com/SuessLabs/Zero.Language/blob/master/samples/Windows/win-cli-02-integer-math.zasm)
 also multiplies using repeated addition because `MUL` is not implemented yet.
 
 ## Show a Windows MessageBox
@@ -118,15 +118,15 @@ console subsystem; this example does not select a separate GUI subsystem.
 
 ## Next Steps
 
-- [Include guide](ZASM-Include-Files.md): put shared source in `.zh` files and use custom `-I` paths.
-- [String concatenation tutorial](ZASM-Tutorial-Concat.md): print separate strings, then join them with a space.
-- [Sample guide](https://github.com/SuessLabs/ZeroCompiler/blob/master/samples/readme.md): explore the full sample collection, including editable Windows controls.
-- [Instruction reference](ZASM-Reference.md#instruction-reference): choose supported operand forms.
+* [Include guide](ZASM-Include-Files.md): put shared source in `.zh` files and use custom `-I` paths.
+* [String concatenation tutorial](ZASM-Tutorial-Concat.md): print separate strings, then join them with a space.
+* [Sample guide](https://github.com/SuessLabs/Zero.Language/blob/master/samples/readme.md): explore the full sample collection, including editable Windows controls.
+* [Instruction reference](ZASM-Reference.md#instruction-reference): choose supported operand forms.
 
 ## Coming Soon
 
-- **Loops:** explain comparison flags and a counted loop step by step.
-- **Procedures:** introduce local calls, stack arguments, return values, and register preservation.
-- **Writable buffers:** walk through stack allocation and safe buffer sizes.
-- **Windows controls:** explain message handling, callbacks, and the controls sample.
-- **Higher-level Zero:** add the first runnable `.zsrc` tutorial when compilation is implemented.
+* **Loops:** explain comparison flags and a counted loop step by step.
+* **Procedures:** introduce local calls, stack arguments, return values, and register preservation.
+* **Writable buffers:** walk through stack allocation and safe buffer sizes.
+* **Windows controls:** explain message handling, callbacks, and the controls sample.
+* **Higher-level Zero:** add the first runnable `.zsrc` tutorial when compilation is implemented.

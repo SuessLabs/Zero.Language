@@ -53,7 +53,7 @@ Dependency versions and hashes are recorded in `installer/dependencies.json`.
 NSIS produces `Zero.Cli-<version>-win-x64-Setup.exe`.
 The default installation root is `C:\Program Files\SuessLabs\Zero`.
 Setup offers an optional system PATH entry for the compiler.
-Its update checker reads compiler releases from `SuessLabs/ZeroCompiler`.
+Its update checker reads compiler releases from `SuessLabs/Zero.Language`.
 
 The installer retains checks for an existing standalone IDE sharing the installation root.
 It blocks relocating the compiler away from that root or uninstalling its required CLI while the IDE is installed.

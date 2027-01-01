@@ -14,13 +14,13 @@ define data, share headers, call Windows DLL functions, or use Linux syscalls.
 > Higher-level Zero language (`.zsrc`) is under redesign.\
 > See, [Coming Soon](#coming-soon).
 
-[Download Zero](https://github.com/SuessLabs/ZeroCompiler/releases/latest) ·
+[Download Zero](https://github.com/SuessLabs/Zero.Language/releases/latest) ·
 [Getting started](#getting-started-with-zasm) ·
 [Language reference](zasm/ZASM-Reference.md) ·
 [Mnemonic support](zasm/ZASM-Mnemonics.md) ·
 [Examples](zasm/ZASM-Examples.md) ·
 [Debugger](debugger/index.md) ·
-[Source code](https://github.com/SuessLabs/ZeroCompiler)
+[Source code](https://github.com/SuessLabs/Zero.Language)
 
 ## Documentation Library
 
@@ -92,7 +92,7 @@ For debugger implementation details, see the [debugger guide](debugger/index.md)
 [source-map architecture](debugger/architecture.md),
 [Windows PE engine](debugger/winpe.md), and [debugger tests](debugger/testing.md).
 
-1. Open the [latest release](https://github.com/SuessLabs/ZeroCompiler/releases/latest).
+1. Open the [latest release](https://github.com/SuessLabs/Zero.Language/releases/latest).
 2. Under **Assets**, download `zero-v<version>-win-x64.zip`.
 3. Extract the ZIP into a folder where you can save files.
 4. Open PowerShell in that folder and run:
@@ -286,13 +286,13 @@ From the release folder, also try:
 .\zero.exe run samples\Windows\win-ui-02-controls.zasm
 ```
 
-- [String concatenation tutorial](zasm/ZASM-Tutorial-Concat.md): a short walkthrough with a mnemonic table.
-- [Sample guide](https://github.com/SuessLabs/ZeroCompiler/blob/master/samples/readme.md): console, arithmetic, strings, MessageBox, and controls.
-- [Windows API headers](windows-headers.md): core Windows APIs, controls, dialogs, drawing, shell, networking, COM, and more.
-- [Linux x86-64 and ELF64](linux64.md): compile and run a syscall-based Linux console application.
-- [Linux header drafts](linux-headers.md): future glibc interfaces and architecture-specific syscall references.
-- [Header catalog](https://github.com/SuessLabs/ZeroCompiler/blob/master/include/readme.md): all shipped `.zh` files and calling rules.
-- [Assembly overview and opcodes](zasm/ZASM-Intro.md): a compact companion to the language reference.
+* [String concatenation tutorial](zasm/ZASM-Tutorial-Concat.md): a short walkthrough with a mnemonic table.
+* [Sample guide](https://github.com/SuessLabs/Zero.Language/blob/master/samples/readme.md): console, arithmetic, strings, MessageBox, and controls.
+* [Windows API headers](windows-headers.md): core Windows APIs, controls, dialogs, drawing, shell, networking, COM, and more.
+* [Linux x86-64 and ELF64](linux64.md): compile and run a syscall-based Linux console application.
+* [Linux header drafts](linux-headers.md): future glibc interfaces and architecture-specific syscall references.
+* [Header catalog](https://github.com/SuessLabs/Zero.Language/blob/master/include/readme.md): all shipped `.zh` files and calling rules.
+* [Assembly overview and opcodes](zasm/ZASM-Intro.md): a compact companion to the language reference.
 
 ## Build and Contribute
 
@@ -300,12 +300,12 @@ Clone the repository and run `.\build.bat` from its root. This builds the compil
 validates every ZASM sample, and publishes `zero.exe`, `include`, and
 `samples` into `publish`.
 
-- [Building Zero](building.md): prerequisites, AOT publishing, sample validation, and version settings.
-- [Automatic versioning and releases](builds-AutoVersioning.md): GitHub Actions version increments, tags, and releases.
-- [Project background and original language ideas](readme.md): history and proposed higher-level syntax.
-- [Future formats and architectures](designs/Future-Formats-and-Targets.md): shared parsing with separate target backends.
-- [ZSRC console proof of concept](designs/ZSRC-v0.3-POC-Console.md): a future high-level language example.
-- [Assembly syntax sandbox](zasm/ZASM-vNext-Sandbox.md): experimental proposals, including directives that are not implemented.
+* [Building Zero](building.md): prerequisites, AOT publishing, sample validation, and version settings.
+* [Automatic versioning and releases](builds-AutoVersioning.md): GitHub Actions version increments, tags, and releases.
+* [Project background and original language ideas](readme.md): history and proposed higher-level syntax.
+* [Future formats and architectures](designs/Future-Formats-and-Targets.md): shared parsing with separate target backends.
+* [ZSRC console proof of concept](designs/ZSRC-v0.3-POC-Console.md): a future high-level language example.
+* [Assembly syntax sandbox](zasm/ZASM-vNext-Sandbox.md): experimental proposals, including directives that are not implemented.
 
 The reference describes the current compiler. Historical examples and design
 proposals are labeled separately so they can evolve without implying support today.

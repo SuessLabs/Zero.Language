@@ -1,8 +1,12 @@
-# Zero Language and Toolchain - _Programming Language and Compiler_
+# Zero Language and Toolchain by Suess Labs
 
 ![logo](docs/images/zero-logo.png)
 
-The Zero programming language and compiler project (_AKA: Null Compiler_). **Zero** is a simple, fast, and efficient programming language for the x86-64 architecture. Started in 2001 and published in 2003, _it's the original Zero Language_.
+The home of the **Zero language family**: Zero Assembly (ZASM), its native
+compiler and command-line tools, and the future C-like Zero programming language.
+**Zero** is a simple, fast, and efficient programming language for the x86-64 architecture _(ARM comin soon)_.
+
+Started in 2001 and published in 2003, _it's the original Zero Language_ and code name _Null Compiler_.
 
 The compiler generates Windows x86 PE32 console executables (including programs
 that create Windows GUI controls) and static Linux x86-64 ELF64 executables using
